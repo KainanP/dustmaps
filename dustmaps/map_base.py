@@ -456,14 +456,14 @@ class DustMap(object):
             dec = dec * units.deg
 
         if d is None:
-            coords = coordinates.SkyCoord(ra, dec, frame='icrs')
+            coords = coordinates.SkyCoord(ra, dec, frame=frame)
         else:
             if not isinstance(d, units.Quantity):
                 d = d * units.kpc
             coords = coordinates.SkyCoord(
                 ra, dec,
                 distance=d,
-                frame='icrs')
+                frame=frame)
 
         return self.query(coords, **kwargs)
 
